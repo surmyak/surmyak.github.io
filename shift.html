@@ -648,6 +648,7 @@
   @media (hover: none) { .sl.on .sl-cap { opacity: 1; transform: none; } .sl.on .sl-art::after { opacity: 1; } }   /* touch screens can't hover: the project name is always shown on the current slide */
   @media (max-width: 600px) { .sl-cap { left: 16px; bottom: 14px; } .sl-cap .nm { font-size: 26px; } }
 </style>
+<script src="i18n.js"></script>
 </head>
 <body>
 <header class="bar">
@@ -816,6 +817,7 @@
     <div class="pager" role="tablist" aria-label="Projects"><button type="button" role="tab" aria-label="Project 1" class="on"></button><button type="button" role="tab" aria-label="Project 2"></button><button type="button" role="tab" aria-label="Project 3"></button><button type="button" role="tab" aria-label="Project 4"></button></div>
   </section>
 </main>
+<script>I18N.apply(); addEventListener('DOMContentLoaded', () => I18N.apply());</script>
 
 <script>
 (() => {

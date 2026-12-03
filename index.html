@@ -18,7 +18,99 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<script>
+/* ---------------- language: EN / UA ----------------
+   Chosen once (button in the header), kept in localStorage; first visit follows the browser language.
+   The page is written in English; for UA the texts below replace it while the page is still being parsed,
+   before any of the effects read the copy (pixel labels, word fill, etc.). */
+(() => {
+  let l = null;
+  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang'); } catch (e) {}
+  if (!l) l = /^uk\b/i.test(navigator.language || '') ? 'uk' : 'en';
+  if (l === 'ua') l = 'uk';
+  if (l !== 'uk') l = 'en';
+  window.LANG = l; document.documentElement.lang = l;
+  window.T = (en, uk) => l === 'uk' ? uk : en;
+  // back button after switching the language on a case page: the cached page is in the old language, reload it
+  addEventListener('pageshow', e => { if (!e.persisted) return; let s = null; try { s = localStorage.getItem('lang'); } catch (x) {} if (s && s !== l) location.reload(); });
+  const UK = {
+    head: {
+      title: 'Денис Сурмяк — UX/UI дизайнер',
+      desc: 'Денис Сурмяк — UX/UI дизайнер вебсервісів і мобільних застосунків. Кейси: Wander, FlowOps, Care App, Shift, Nomad OS.'
+    },
+    // [selector, innerHTML | [one per match], { attr: value }]
+    nodes: [
+      ['#book', null, { 'aria-label': 'Дзвінок з Денисом' }],
+      ['#book .bk-lab', '# Дзвінок — 30 хв'],
+      ['#book .bk-x', null, { 'aria-label': 'Закрити' }],
+      ['#book .bk-load span', '&gt; завантаження календаря<b></b>'],
+
+      ['#gnav .brand', 'Денис Сурмяк'],
+      ['#gnav .nav', null, { 'aria-label': 'Навігація' }],
+      ['#gnav .nav a[href="#about"]', '<span class="n">01</span>Про мене'],
+      ['#gnav .nav a[href="#work"]', '<span class="n">02</span>Проєкти'],
+      ['#gnav .nav a[href="#contact"]', '<span class="n">03</span>Контакти'],
+
+      ['#hero', null, { 'aria-label': 'Вступ' }],
+      ['.intro .role', 'UX/UI дизайнер'],
+      ['.intro .slogan', 'Якщо людина не може пояснити це простими словами,<br>дизайн ще не готовий.'],
+      ['.intro .bio p', 'Привіт, я Денис — UX/UI дизайнер з України. Я заглиблююсь у продукт і працюю як частина команди, тому мій дизайн розв’язує реальні задачі, а не просто гарно виглядає.'],
+      ['.headline .line', ['Проєктую застосунки', 'і платформи, починаючи', 'з <em>логіки</em> продукту.']],
+      ['#clock', 'Україна --:--'],
+      ['.bottom .scroll', '<i></i>Гортайте'],
+      ['.bottom .cta .lbl', 'Поговорімо'],
+
+      ['.hframe p', 'Проєктую застосунки<br>і платформи, починаючи<br>з логіки продукту.'],
+      ['#about .about-top .cell:first-child', '01 — Про мене'],
+      ['#portrait', null, { 'aria-label': 'Портрет Дениса Сурмяка' }],
+      ['#about .cap', 'Денис Сурмяк · UX/UI дизайнер'],
+      ['#about-title', '<span class="mk" aria-hidden="true">↳</span>Проєктую продукти зі <em>складною</em> логікою, якими легко користуватися. Спершу розбираюся в задачі: хто працюватиме з продуктом, які рішення ухвалюватиме, де може помилитися. А тоді вибудовую сценарії, структуру та інтерфейс, у яких складне виглядає просто.'],
+      ['#about .facts', '<div><dt>Досвід</dt><dd>Агенції та продуктові команди</dd></div><div><dt>Фокус</dt><dd>SaaS, дашборди, мобільні застосунки</dd></div><div><dt>Локація</dt><dd>Україна</dd></div>'],
+      ['#about .cta.more .lbl', 'Більше про мене'],
+
+      ['.wframe .work-top .cell:first-child', '02 — Вибрані проєкти'],
+      ['#work-title', 'Вибрані <em>проєкти</em>'],
+      ['.wframe .work-intro', 'Кожен із цих продуктів починався із задачі, а не з пікселів.'],
+      ['.clabel', ['Перший екран', '01 — Про мене', '02 — Вибрані проєкти']],
+      ['.proj .tags', ['Мобайл · Подорожі<br>Планувальник подорожей', 'Веб · SaaS<br>Автоматизація процесів', 'Мобільний застосунок<br>2026', 'Мобайл · Автосервіс<br>2026', 'Мобайл · IoT<br>Моніторинг кемпера']],
+      ['.proj a.media', null, { 'aria-label': ['Wander — планувальник подорожей, кейс', 'FlowOps — кейс', 'Care App — кейс', 'Shift — застосунок автосервісу, кейс', 'Nomad OS — моніторинг кемпера, кейс'] }],
+
+      ['#dive', null, { 'aria-label': 'Як я працюю' }],
+      ['.dive-h', 'Що стоїть<br><em>за кожним екраном.</em>'],
+      ['.dive-ph', ['<small>01</small>Спершу задача.<br>Потім пікселі.', '<small>02</small>Структура<br>важливіша за стиль.', '<small>03</small>Складна логіка,<br>простий інтерфейс.', '<small>04</small>Ранні прототипи.<br>Рішення на основі даних.']],
+
+      ['#contact .ct-top .cell:first-child', '03 — Контакти'],
+      ['#contact .ct-top .cell.r', 'Спіймайте пташок · <b id="ctScore">0</b>/3'],
+      ['#ctDevice', null, { 'aria-label': 'Піксельний монітор друкує: contact' }],
+      ['#ct-title', 'Задумали <em>новий проєкт?</em>'],
+      ['.ct-book .lbl', 'Запланувати дзвінок'],
+      ['.ct-copy', null, { title: 'Скопіювати email' }],
+      ['.ct-copy .lbl', 'Копіювати'],
+      ['.ct-bot .cell', ['© 2026 Денис Сурмяк', 'UX/UI дизайнер · Україна', '<a href="#top">Нагору ↑</a>']],
+      ['.ct-toast', 'Скопійовано ✓'],
+      ['.ct-over', '<small>Гру завершено</small>Усіх спіймано.<br>Тепер спіймайте мене →'],
+
+      ['#ck', null, { 'aria-label': 'Про cookies' }],
+      ['#ck p', 'Без стеження.<small>Сайт не використовує cookies. Їх може встановити лише Calendly — і тільки якщо ви відкриєте вікно бронювання.</small>'],
+      ['#ckOk', 'Зрозуміло'],
+      ['#ckNo', 'Не завантажувати Calendly']
+    ]
+  };
+  /* called right after the markup it touches has been parsed; safe to call more than once */
+  window.applyLang = () => {
+    if (l !== 'uk') return;
+    document.title = UK.head.title;
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(m => m.content = UK.head.desc);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', UK.head.title);
+    for (const [sel, html, attrs] of UK.nodes) document.querySelectorAll(sel).forEach((el, i) => {
+      if (el.dataset.i18n) return; el.dataset.i18n = '1';
+      if (html != null) { const v = Array.isArray(html) ? html[i] : html; if (v != null) el.innerHTML = v; }
+      if (attrs) for (const k in attrs) { const v = Array.isArray(attrs[k]) ? attrs[k][i] : attrs[k]; if (v != null) el.setAttribute(k, v); }
+    });
+  };
+})();
+</script>
 <style>
   :root {
     --ink: #ffffff;
@@ -1074,9 +1166,64 @@
     .gnav .nav { gap: 12px; }
     .about .facts { display: none; }   /* very small phones: keep the statement and the button on screen */
   }
+
+  /* ---------- language switch: a two-cell segmented control in the nav; the active cell is a solid ink block ---------- */
+  .nav { align-items: center; }
+  .lang {
+    display: inline-flex; pointer-events: auto; margin-left: 4px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 38%, transparent);
+  }
+  .lang button {
+    appearance: none; border: 0; background: none; cursor: pointer; color: var(--ink-dim);
+    font: inherit; letter-spacing: inherit; text-transform: inherit; line-height: 1;
+    padding: 5px 7px 4px; transition: color .15s, background-color .15s;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--sky-top); cursor: default; }
+  .lang button:not([aria-pressed="true"]):hover { color: var(--ink); background: color-mix(in srgb, currentColor 14%, transparent); }
+  .lang button:focus-visible { outline: 1px dashed var(--ink); outline-offset: 2px; }
+  .lang-veil { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 200; image-rendering: pixelated; pointer-events: none; }
+  @media (max-width: 900px) { .lang { margin-left: 0; } .lang button { padding: 5px 6px 4px; } }
+  /* phones: no room for both cells, so the control shows only the language you can switch to */
+  @media (max-width: 600px) {
+    .gnav .nav { gap: 12px; padding-left: 6px; } .gnav .brand { padding-right: 6px; }
+    .lang button[aria-pressed="true"] { display: none; }
+  }
+
+  /* ---------- Ukrainian: Instrument Serif and Newsreader have no Cyrillic, so the UA page swaps in
+     Cormorant Garamond (display) and Literata (text); Cormorant runs lighter and smaller, hence the weight bump ---------- */
+  html[lang="uk"] { --display: "Cormorant Garamond", "Instrument Serif", serif; --text: "Literata", "Newsreader", serif; }
+  .nav a { white-space: nowrap; }
+  /* UA lines run longer: when a line has to wrap, split it evenly instead of leaving a lone word */
+  html[lang="uk"] :is(.headline .line, .slogan, .hframe p, .dive-ph, .ct-head) { text-wrap: balance; }
+  html[lang="uk"] :is(.role, .slogan, .headline, .cta, .hframe p, .about-text h2, .work-head h2, .proj .name, .dive-h, .dive-ph, .ct-head, .ct-row .k, .ct-row .v, .ct-over, .ck p) { font-weight: 500; }
 </style>
 </head>
 <body id="top">
+<script>
+/* coming back from a language switch: start fully veiled, keep the scroll position, dissolve once the page is ready */
+(() => {
+  let y = null; try { y = sessionStorage.getItem('langFx'); sessionStorage.removeItem('langFx'); } catch (e) {}
+  if (y === null) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const G = 24, cols = Math.ceil(innerWidth / G), rows = Math.ceil(innerHeight / G);
+  const cv = document.createElement('canvas'); cv.width = cols; cv.height = rows; cv.className = 'lang-veil';
+  document.body.appendChild(cv);
+  const v = cv.getContext('2d'), g = v.createLinearGradient(0, 0, 0, rows);
+  g.addColorStop(0, '#2f6bbd'); g.addColorStop(1, '#5b97dc'); v.fillStyle = g; v.fillRect(0, 0, cols, rows);
+  addEventListener('load', () => {
+    scrollTo(0, +y || 0);
+    const list = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) list.push([c, r, r / rows * .6 + Math.random() * .4]);
+    setTimeout(() => {
+      const t0 = performance.now(), D = 560;
+      (function st(now) {
+        const k = (now - t0) / D; v.clearRect(0, 0, cols, rows);
+        for (const [c, r, t] of list) if (t > k) v.fillRect(c, r, 1, 1);
+        k < 1 ? requestAnimationFrame(st) : cv.remove();
+      })(t0);
+    }, 120);
+  }, { once: true });
+})();
+</script>
 <div id="loader" aria-hidden="true"><canvas class="veil"></canvas><div class="ld-box"><svg id="ldCloud"></svg><svg id="ldPc"></svg></div></div>
 <script>
 /* ---------------- loader ----------------
@@ -1151,8 +1298,37 @@
     <a href="#about"><span class="n">01</span>About</a>
     <a href="#work"><span class="n">02</span>Work</a>
     <a href="#contact"><span class="n">03</span>Contact</a>
+    <div class="lang" role="group" aria-label="Language / Мова">
+      <button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="uk" lang="uk" title="Українська">UA</button>
+    </div>
   </nav>
 </header>
+<script>
+/* language switch: a pixel veil covers the page, the page reloads in the other language and the veil dissolves */
+(() => {
+  document.querySelectorAll('.lang button').forEach(b => {
+    const on = b.dataset.lang === LANG; b.setAttribute('aria-pressed', on);
+    b.addEventListener('click', () => {
+      if (on) return;
+      try { localStorage.setItem('lang', b.dataset.lang); sessionStorage.setItem('langFx', String(scrollY)); } catch (e) {}
+      const go = () => { const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+      const G = 24, cols = Math.ceil(innerWidth / G), rows = Math.ceil(innerHeight / G);
+      const cv = document.createElement('canvas'); cv.width = cols; cv.height = rows; cv.className = 'lang-veil';
+      document.body.appendChild(cv);
+      const v = cv.getContext('2d'), g = v.createLinearGradient(0, 0, 0, rows);
+      g.addColorStop(0, '#2f6bbd'); g.addColorStop(1, '#5b97dc'); v.fillStyle = g;
+      const list = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) list.push([c, r, (1 - r / rows) * .5 + Math.random() * .5]);
+      const t0 = performance.now(), D = 380;
+      (function st(now) {
+        const k = (now - t0) / D;
+        for (const [c, r, t] of list) if (t <= k) v.fillRect(c, r, 1, 1);
+        k < 1 ? requestAnimationFrame(st) : setTimeout(go, 60);
+      })(t0);
+    });
+  });
+})();
+</script>
 
 <div class="stage" id="stage">
   <section class="hero" id="hero" aria-label="Intro">
@@ -1467,9 +1643,7 @@
   </div>
 </section>
 
-
-
-
+<script>applyLang();</script>
 
 <script>
 (() => {
@@ -2327,11 +2501,11 @@
   /* ---------------- clock + weather ---------------- */
   function tick() {
     const s = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' }).format(new Date());
-    document.getElementById('clock').textContent = 'Ukraine ' + s;
+    document.getElementById('clock').textContent = T('Ukraine ', 'Україна ') + s;
   }
   tick(); setInterval(tick, 10000);
-  const WX = c => c === 0 ? 'clear' : c <= 2 ? 'partly cloudy' : c === 3 ? 'cloudy' : c <= 48 ? 'fog'
-    : c <= 67 ? 'rain' : c <= 77 ? 'snow' : c <= 82 ? 'showers' : 'storm';
+  const WX = c => c === 0 ? T('clear', 'ясно') : c <= 2 ? T('partly cloudy', 'малохмарно') : c === 3 ? T('cloudy', 'хмарно') : c <= 48 ? T('fog', 'туман')
+    : c <= 67 ? T('rain', 'дощ') : c <= 77 ? T('snow', 'сніг') : c <= 82 ? T('showers', 'злива') : T('storm', 'гроза');
   fetch('https://api.open-meteo.com/v1/forecast?latitude=50.45&longitude=30.52&current=temperature_2m,weather_code')
     .then(r => r.json())
     .then(j => {
@@ -3053,9 +3227,9 @@
 
   // email: copy on click, pixel toast
   sec.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(btn.dataset.copy); toast.textContent = 'Copied ✓'; }
+    try { await navigator.clipboard.writeText(btn.dataset.copy); toast.textContent = T('Copied ✓', 'Скопійовано ✓'); }
     catch { location.href = 'mailto:' + btn.dataset.copy; return; }
-    const lbl = btn.querySelector('.lbl'); if (lbl) { lbl.textContent = 'Copied'; clearTimeout(btn.t); btn.t = setTimeout(() => { lbl.textContent = 'Copy'; }, 1600); }
+    const lbl = btn.querySelector('.lbl'); if (lbl) { lbl.textContent = T('Copied', 'Скопійовано'); clearTimeout(btn.t); btn.t = setTimeout(() => { lbl.textContent = T('Copy', 'Копіювати'); }, 1600); }
     typeStart = performance.now(); screenText = '> COPIED';
     const r = sec.getBoundingClientRect(), b = btn.getBoundingClientRect();
     toast.style.top = (b.top - r.top - 50) + 'px'; toast.style.left = (b.left - r.left + b.width / 2) + 'px';
@@ -3195,7 +3369,7 @@
     const pad = 4;
     fx.style.transform = `translate(${Math.round(r.left - pad)}px, ${Math.round(r.top - pad)}px)`;
     fx.style.width = Math.round(r.width + pad * 2) + 'px'; fx.style.height = Math.round(r.height + pad * 2) + 'px';
-    if (txt.length !== count) { count = txt.length; fx.classList.remove('copied'); pill.textContent = `${count} chars · ${mac ? '⌘' : 'Ctrl+'}C`; }
+    if (txt.length !== count) { count = txt.length; fx.classList.remove('copied'); pill.textContent = `${count} ${T('chars', 'симв.')} · ${mac ? '⌘' : 'Ctrl+'}C`; }
     fx.classList.add('on');
   }
   const queue = () => { if (!raf) raf = requestAnimationFrame(place); };
@@ -3204,7 +3378,7 @@
   addEventListener('resize', queue);
   document.addEventListener('copy', () => {
     const sel = getSelection(); if (!sel || !sel.toString().trim()) return;
-    pill.textContent = 'Copied ✓';
+    pill.textContent = T('Copied ✓', 'Скопійовано ✓');
     fx.classList.remove('copied'); void fx.offsetWidth; fx.classList.add('copied');
     if (reduce) return;
     const r = sel.getRangeAt(0).getBoundingClientRect();
@@ -3395,7 +3569,7 @@
   function openCase(a) {
     const media = a.closest('.media') || a, r = media.getBoundingClientRect();
     const n = (a.closest('.proj') || {}).dataset?.n || '01';
-    lab.textContent = `# Case ${n} — ${(a.closest('.proj')?.querySelector('.flabel')?.textContent || '').split('— ')[1] || 'project'}`;
+    lab.textContent = `# ${T('Case', 'Кейс')} ${n} —${(a.closest('.proj')?.querySelector('.flabel')?.textContent || '').split('— ')[1] || 'project'}`;
     const dest = a.getAttribute('href') || 'case.html';
     if (reduce) { location.href = dest; return; }
     fx.style.display = 'block';
@@ -4010,6 +4184,7 @@
   <p>No tracking here.<small>The site itself sets no cookies. Only the Calendly booking window may set its own — and only if you open it.</small></p>
   <div class="act"><button class="ok" type="button" id="ckOk">Got it</button><button class="no" type="button" id="ckNo">Don't load Calendly</button></div>
 </div>
+<script>applyLang();</script>
 <script>
 /* cookie notice: once per visitor; "Don't load Calendly" makes Book a call open calendly.com in a new tab instead of the embed */
 (() => {
