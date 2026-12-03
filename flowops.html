@@ -870,8 +870,11 @@
     e && e.preventDefault();
     const back = () => {
       if (href) { location.href = href; return; }
-      const sameSite = document.referrer && new URL(document.referrer).origin === location.origin;
-      if (sameSite && history.length > 1) history.back(); else location.href = 'index.html#work';
+      // step back in history only when we came straight from the home page: after moving between cases
+      // (More projects), history.back() would just return to the previous case and "All work" needed a second press
+      const ref = document.referrer && new URL(document.referrer);
+      const fromHome = ref && ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname);
+      if (fromHome && history.length > 1) history.back(); else location.href = 'index.html#work';
     };
     if (reduce) return back();
     fx.style.display = 'block';
