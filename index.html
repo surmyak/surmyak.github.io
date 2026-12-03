@@ -3575,7 +3575,12 @@
     fx.style.display = 'block';
     const W = innerWidth, H = innerHeight, ez = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const t0 = performance.now(), DUR = 760;
+    // navigate once: the safety timer used to survive in the back/forward cache and, when the visitor
+    // came back with "All work", fired and opened the case again
+    let gone = false;
+    const nav = () => { if (gone) return; gone = true; clearTimeout(safety); location.href = dest; };
     const step = now => {
+      if (gone) return;
       const k = Math.min(1, (now - t0) / DUR);
       // 0–.18: cursor flies to the card's bottom-right handle; .18–1: it drags the frame out to the whole screen
       const a1 = Math.min(1, k / .18), d = ez(Math.max(0, (k - .18) / .82));
@@ -3589,15 +3594,18 @@
       const cx = k < .18 ? cxp : Math.min(x1, W - 56), cy = k < .18 ? cyp : Math.min(y1, H - 80);
       cur.style.transform = `translate(${cx - 2}px, ${cy - 2}px)`;
       cur.style.opacity = k < .9 ? 1 : 1 - (k - .9) / .1;
-      if (k < 1) requestAnimationFrame(step); else location.href = dest;
+      if (k < 1) requestAnimationFrame(step); else nav();
     };
     requestAnimationFrame(step);
-    setTimeout(() => { location.href = dest; }, DUR + 500);   // safety if frames stall
+    const safety = setTimeout(nav, DUR + 500);   // safety if frames stall
+    caseNav = () => { gone = true; clearTimeout(safety); };   // lets pageshow cancel it
   }
+  let caseNav = null;
   document.querySelectorAll('.proj a.media').forEach(a => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openCase(a);
   }));
-  addEventListener('pageshow', e => { if (e.persisted) fx.style.display = 'none'; });
+  addEventListener('pageshow', e => { if (!e.persisted) return; fx.style.display = 'none'; if (caseNav) { caseNav(); caseNav = null; } });
+  addEventListener('pagehide', () => { if (caseNav) { caseNav(); caseNav = null; } });
   // arriving from another page with #work / #contact: land on the finished screen
   addEventListener('load', () => {
     if (location.hash === '#work') { const pr = document.querySelector('.projects'); scrollTo(0, scrollY + pr.getBoundingClientRect().top - 120); }
